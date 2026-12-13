@@ -1,5 +1,5 @@
 name: "BME280 MQTT"
-version: "0.1.0"
+version: "0.1.1"
 slug: "bme280_mqtt"
 description: "BME280 per I2C auslesen und Messwerte per MQTT an Home Assistant senden"
 arch:
