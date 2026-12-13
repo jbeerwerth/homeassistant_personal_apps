@@ -1,4 +1,8 @@
 # Changelog
+## 0.1.4
+
+- Fix error in Dockerfile (removed file in last version)
+
 ## 0.1.3
 
 - Remove non functional enable_i2c option

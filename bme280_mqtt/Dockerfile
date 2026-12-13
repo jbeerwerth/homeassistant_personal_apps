@@ -19,8 +19,7 @@ RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/requirements.txt
 
 # Anwendung und Startskripte
 COPY app /app
-COPY run.sh enable_i2c.sh /
-RUN chmod a+x /run.sh /enable_i2c.sh
+RUN chmod a+x /run.sh
 
 LABEL \
     io.hass.version="${BUILD_VERSION}" \
