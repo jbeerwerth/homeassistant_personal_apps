@@ -38,9 +38,11 @@ The app receives only `/dev/i2c-1` through `config.yaml`. This is enough for the
 
 The option `enable_i2c_on_boot` needs more rights. The app must mount the boot and overlay partitions. For this you must **turn off Protection Mode** in the app view and set `full_access` in `config.yaml`. This is a security trade-off, because the app then has broad access to the host.
 
+The option `enable_i2c_on_boot` seems to not work because even without apparmor, protected mode disabled and full_access the mounting of the boot partition is disallowed. It is recommended to mount the sd card in a separate pc and manually edit the files which are edited in the enable_i2c.sh.
+
 ### Enabling I2C on HAOS
 
-To simplify things curretly the default is that full_access is requested (disable protected mode) and if the i2c bus is not detected it is tried to enable i2c.
+To simplify things curretly the default is that full_access is no longer requested and apparmor enabled. automatic enabling of i2c mode is per default disabled. The supplied solution in this app seems to not work because mounting the boot partition is blocked. It is easier to mount the haos star medium in an external pc and do the modifications there.
 
 On HAOS (Raspberry Pi), I2C is disabled by default. The option `enable_i2c_on_boot` tries to enable it automatically:
 

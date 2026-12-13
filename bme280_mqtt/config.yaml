@@ -21,8 +21,8 @@ services:
 # danach deinstallieren und neu installieren.
 devices:
   - /dev/i2c-1
-full_access: true
-apparmor: false
+full_access: false
+apparmor: true
 
 options:
   room: "Flur"
@@ -30,7 +30,7 @@ options:
   sensor_id: "bme280_flur"
   interval_seconds: 30
   i2c_address: "0x76"
-  enable_i2c_on_boot: true
+  enable_i2c_on_boot: false
   mqtt_host: ""
   mqtt_port: 1883
   mqtt_username: ""

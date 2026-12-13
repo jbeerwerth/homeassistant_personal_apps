@@ -176,7 +176,7 @@ def read_smoothed(sensor):
         "temperature": temperature,
         "humidity": humidity,
         "pressure": pressure,
-        "dewpoint": dewpoint
+        "dewpoint": dewpoint,
         "cpu_temperature": cputemp
     }
 
