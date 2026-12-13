@@ -1,4 +1,16 @@
 # Changelog
+## 0.1.3
+
+- Remove non functional enable_i2c option
+- Add settings for BLINKA_FORCE... to make solution more portable.
+
+## 0.1.2
+
+- Fix bug
+
+## 0.1.1
+
+- Fix breaking bug
 
 ## 0.1.0
 

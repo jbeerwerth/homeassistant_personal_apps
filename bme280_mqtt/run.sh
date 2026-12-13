@@ -7,13 +7,8 @@ export SENSOR_ID="$(bashio::config 'sensor_id')"
 export INTERVAL_SECONDS="$(bashio::config 'interval_seconds')"
 export I2C_ADDRESS="$(bashio::config 'i2c_address')"
 export LOG_LEVEL="$(bashio::config 'log_level')"
-export BLINKA_FORCEBOARD=RASPBERRY_PI_4B
-export BLINKA_FORCECHIP=BCM2XXX
-
-# Optional: I2C beim Start aktivieren (experimentell, siehe DOCS.md)
-if bashio::config.true 'enable_i2c_on_boot'; then
-    /enable_i2c.sh || bashio::log.warning "I2C-Aktivierung hat nicht geklappt, siehe Log oben."
-fi
+export BLINKA_FORCEBOARD="$(bashio::config 'blinka_board')" #RASPBERRY_PI_5
+export BLINKA_FORCECHIP="$(bashio::config 'blinka_chip')" #BCM2XXX
 
 if [ ! -e /dev/i2c-1 ]; then
     bashio::log.fatal "/dev/i2c-1 fehlt. I2C ist auf dem Host nicht aktiv oder die App hat das Gerät nicht bekommen."

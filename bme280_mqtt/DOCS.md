@@ -18,7 +18,8 @@ Reads a BME280 sensor over I2C and publishes temperature, humidity and pressure 
 | `sensor_id` | Unique name, only `a-z`, `0-9` and `_`. Example: `bme280_living_room`. Determines topics and entity IDs. Must be unique per sensor. |
 | `interval_seconds` | Time between two measurements (5 to 3600). |
 | `i2c_address` | `0x76` or `0x77`, depending on how the SDO pin is wired. |
-| `enable_i2c_on_boot` | Tries to enable I2C on the host at start (see the I2C section). |
+| `blinka_board` | The currently useed Rapsberrypi version for example `RASPBERRY_PI_5`, `RASPBERRY_PI_4B` or `RASPBERRY_PI_4B`. |
+| `blinka_chip` | The chipset used, mostly `BCM2XXX`. |
 | `mqtt_host`, `mqtt_port`, `mqtt_username`, `mqtt_password` | Leave empty to use the credentials of the Home Assistant MQTT service. |
 | `log_level` | `debug`, `info`, `warning` or `error`. |
 
@@ -36,24 +37,20 @@ For a second sensor, install the app a second time with its own `sensor_name`. E
 
 The app receives only `/dev/i2c-1` through `config.yaml`. This is enough for the Raspberry Pi (bus 1) and works with Protection Mode enabled. Other buses must be added to `config.yaml`. Changes to `devices` take effect only after you **uninstall and reinstall** the app. A simple rebuild is not enough.
 
-The option `enable_i2c_on_boot` needs more rights. The app must mount the boot and overlay partitions. For this you must **turn off Protection Mode** in the app view and set `full_access` in `config.yaml`. This is a security trade-off, because the app then has broad access to the host.
-
-The option `enable_i2c_on_boot` seems to not work because even without apparmor, protected mode disabled and full_access the mounting of the boot partition is disallowed. It is recommended to mount the sd card in a separate pc and manually edit the files which are edited in the enable_i2c.sh.
-
 ### Enabling I2C on HAOS
 
-To simplify things curretly the default is that full_access is no longer requested and apparmor enabled. automatic enabling of i2c mode is per default disabled. The supplied solution in this app seems to not work because mounting the boot partition is blocked. It is easier to mount the haos star medium in an external pc and do the modifications there.
+You need to add the lines:
+```
+dtparam=i2c_arm=on
+dtparam=i2c_vc=on
+```
+to the `/boot/config.txt´ on the hassos-boot partition. Please mount the install media on a different machine or use the root teminal (not the SSH App).
 
-On HAOS (Raspberry Pi), I2C is disabled by default. The option `enable_i2c_on_boot` tries to enable it automatically:
-
-- `dtparam=i2c_arm=on` and `dtparam=i2c_vc=on` are added to `config.txt` on the boot partition.
-- `i2c-dev` is added to `/etc/modules-load.d/rpi-i2c.conf` on the overlay partition, so the module loads at boot.
-- Afterwards, shut the host down **completely** (disconnect the power) and start it again. According to community reports, a second restart is often required.
-
-Notes:
-- The commands come from community guides and the HassOS I2C Configurator. Before production use, compare them with the official guide (`source/_includes/common-tasks/enable_i2c.md` in the `home-assistant/home-assistant.io` repository).
-- The partition labels `hassos-boot` and `hassos-overlay` are the usual ones. If `blkid` cannot find them, the script stops with a message and changes nothing.
-- On the Raspberry Pi 5, the parameters may differ. Check the log output.
+Furthermore the option
+```
+i2c-dev
+```
+needs to be set in the to be created configuration file `/etc/modules-load.d/rpi-i2c.conf`. Do not forget to reboot afterwards.
 
 ### Verification
 
@@ -61,7 +58,7 @@ After the restart, `/dev/i2c-1` must exist. The app checks this at startup and s
 
 ## Troubleshooting
 
-- **`/dev/i2c-1 missing`**: I2C is not active on the host. Enable `enable_i2c_on_boot` (with Protection Mode off), or apply the steps above manually, then restart the host.
+- **`/dev/i2c-1 missing`**: I2C is not active on the host. Apply the steps above manually, then restart the host.
 - **`Sensor error` in the log**: Check the wiring (SDA, SCL, 3.3 V, GND). Check the I2C address (`0x76` or `0x77`).
-- **Blinka does not detect the platform**: Set the environment variable `BLINKA_FORCEBOARD` (for example `RASPBERRY_PI_4B`) in `run.sh` or the Dockerfile.
+- **Blinka does not detect the platform**: Set the blinka_board and blinka_chip correctly according to your current Raspberrypi version.
 - **No entities in Home Assistant**: Check the MQTT integration, the discovery prefix (`homeassistant`), and whether the broker is reachable (see the log).

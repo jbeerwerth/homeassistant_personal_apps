@@ -1,7 +1,7 @@
 name: "BME280 MQTT"
-version: "0.1.2"
+version: "0.1.3"
 slug: "bme280_mqtt"
-description: "BME280 per I2C auslesen und Messwerte per MQTT an Home Assistant senden"
+description: "Readout BME280 via I2C and transmit via MQTT to Home Assistant"
 arch:
   - aarch64
   - armv7
@@ -10,15 +10,9 @@ startup: application
 boot: auto
 hassio_api: false
 
-# MQTT-Broker: wird über die Services-API bereitgestellt (z. B. Mosquitto-App),
-# kann aber in den Optionen überschrieben werden.
 services:
   - mqtt:want
 
-# Gerätefreigabe: nur der I2C-Bus 1 (Raspberry Pi). Ohne Protection-Mode-Aus
-# reicht diese Liste, die App bekommt nur genau dieses Gerät.
-# Für andere Busse hier weitere Pfade ergänzen (z. B. /dev/i2c-0) und die App
-# danach deinstallieren und neu installieren.
 devices:
   - /dev/i2c-1
 full_access: false
@@ -30,7 +24,8 @@ options:
   sensor_id: "bme280_flur"
   interval_seconds: 30
   i2c_address: "0x77"
-  enable_i2c_on_boot: false
+  blinka_board: "RASPBERRY_PI_5"
+  blinka_chip: "BCM2XXX"
   mqtt_host: ""
   mqtt_port: 1883
   mqtt_username: ""
@@ -44,6 +39,8 @@ schema:
   interval_seconds: int(5,3600)
   i2c_address: match(^0x7[67]$)
   enable_i2c_on_boot: bool
+  blinka_board: str
+  blinka_chip: str
   mqtt_host: str?
   mqtt_port: port
   mqtt_username: str?
