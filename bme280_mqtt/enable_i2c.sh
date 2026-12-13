@@ -64,6 +64,7 @@ fi
 
 if ! mount "${BOOT_DEV}" "${MNT_BOOT}"; then
     bashio::log.error "Boot-Partition ${BOOT_DEV} konnte nicht gemountet werden."
+    diagnose
     exit 1
 fi
 
@@ -99,6 +100,7 @@ if [ -n "${OVERLAY_DEV}" ] && mount "${OVERLAY_DEV}" "${MNT_OVL}"; then
     umount "${MNT_OVL}"
 else
     bashio::log.warning "Overlay-Partition nicht gefunden. Das Modul i2c-dev wird nicht eingetragen."
+    diagnose
 fi
 
 sync
