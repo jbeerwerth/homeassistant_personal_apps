@@ -22,6 +22,7 @@ services:
 devices:
   - /dev/i2c-1
 full_access: true
+apparmor: false
 
 options:
   room: "Flur"
