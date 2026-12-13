@@ -7,6 +7,8 @@ export SENSOR_ID="$(bashio::config 'sensor_id')"
 export INTERVAL_SECONDS="$(bashio::config 'interval_seconds')"
 export I2C_ADDRESS="$(bashio::config 'i2c_address')"
 export LOG_LEVEL="$(bashio::config 'log_level')"
+export BLINKA_FORCEBOARD=RASPBERRY_PI_4B
+export BLINKA_FORCECHIP=BCM2XXX
 
 # Optional: I2C beim Start aktivieren (experimentell, siehe DOCS.md)
 if bashio::config.true 'enable_i2c_on_boot'; then
