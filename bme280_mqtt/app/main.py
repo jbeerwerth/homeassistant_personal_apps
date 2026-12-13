@@ -160,7 +160,7 @@ def open_sensor():
 
 def read_smoothed(sensor):
     """Mehrere Messungen nehmen und den Median senden, das glättet Ausreißer."""
-    temps, hums, press, cputemp = [], [], []
+    temps, hums, press, cputemp = [], [], [], []
     for _ in range(SAMPLES):
         temps.append(sensor.temperature)
         hums.append(sensor.relative_humidity)

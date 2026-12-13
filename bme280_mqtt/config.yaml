@@ -1,5 +1,5 @@
 name: "BME280 MQTT"
-version: "0.1.1"
+version: "0.1.2"
 slug: "bme280_mqtt"
 description: "BME280 per I2C auslesen und Messwerte per MQTT an Home Assistant senden"
 arch:
@@ -29,7 +29,7 @@ options:
   sensor_name: "Klimasensor"
   sensor_id: "bme280_flur"
   interval_seconds: 30
-  i2c_address: "0x76"
+  i2c_address: "0x77"
   enable_i2c_on_boot: false
   mqtt_host: ""
   mqtt_port: 1883
