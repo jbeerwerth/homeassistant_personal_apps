@@ -1,0 +1,5 @@
+# Vor dem produktiven Einsatz auf getestete Versionen pinnen, z. B. adafruit-circuitpython-bme280==2.7.x
+adafruit-circuitpython-bme280
+adafruit-blinka
+paho-mqtt
+numpy

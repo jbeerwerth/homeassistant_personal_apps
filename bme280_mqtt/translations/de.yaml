@@ -1,0 +1,30 @@
+configuration:
+  room:
+    name: Raum
+    description: Raum, in dem der Sensor steht. Wird als Gerät und Bereich in Home Assistant verwendet.
+  sensor_name:
+    name: Lesbarer Name
+    description: Lesbarer Name des Sensors.
+  sensor_id:
+    name: Eindeutiger Name
+    description: Eindeutiger Name des Sensors (nur Kleinbuchstaben, Ziffern und _). Wird in MQTT-Topics und Entitäts-IDs verwendet.
+  interval_seconds:
+    name: Intervall (Sekunden)
+    description: Abstand zwischen zwei Messungen.
+  i2c_address:
+    name: I2C-Adresse
+    description: 0x76 (SDO auf GND) oder 0x77 (SDO auf VCC).
+  enable_i2c_on_boot:
+    name: I2C beim Start aktivieren
+    description: Versucht, I2C auf dem Host zu aktivieren. Braucht Protection Mode aus und full_access. Danach ist ein Neustart nötig.
+  mqtt_host:
+    name: MQTT-Broker (optional)
+    description: Leer lassen, um den MQTT-Dienst von Home Assistant zu verwenden.
+  mqtt_port:
+    name: MQTT-Port
+  mqtt_username:
+    name: MQTT-Benutzer (optional)
+  mqtt_password:
+    name: MQTT-Passwort (optional)
+  log_level:
+    name: Log-Level
