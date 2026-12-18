@@ -1,0 +1,98 @@
+# Blueprint: Kalender-Termin-Automation
+#
+# Was dieser Blueprint tut:
+#   Löst Aktionen aus, wenn ein Termin im gewählten Kalender beginnt oder endet.
+#   Ausgelöst wird nur, wenn der Termintitel das eingestellte Schlagwort enthält
+#   (Groß-/Kleinschreibung egal). Ein leeres Schlagwort löst nichts aus.
+#
+# Eingaben beim Anlegen einer Automation:
+#   - Kalender (Standard: calendar.homeassistant)
+#   - Schlagwort (Standard: Wecker)
+#   - Aktionen beim Start (optional)
+#   - Aktionen am Ende (optional)
+#
+# Stand: vollständig (Eingaben, Auslöser, Bedingungen, Aktionen).
+
+blueprint:
+  name: Kalender-Termin-Automation
+  description: >-
+    Führt Aktionen beim Start und am Ende eines Kalendertermins aus,
+    dessen Titel ein Schlagwort enthält.
+  domain: automation
+  author: Joachim Beerwerth
+  source_url: https://raw.githubusercontent.com/jbeerwerth/homeassistant_personal_apps/main/blueprints/automation/kalender_termin.yaml
+  # Die Schreibweise mit "triggers:" und "actions:" braucht Home Assistant 2024.10 oder neuer.
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    kalender:
+      name: Kalender
+      description: Kalender, dessen Termine die Automation auslösen.
+      default: calendar.homeassistant
+      selector:
+        entity:
+          domain: calendar
+    schlagwort:
+      name: Schlagwort im Titel
+      description: Groß- und Kleinschreibung spielen keine Rolle. Nur Termine mit diesem Wort im Titel lösen aus. Darf nicht leer sein.
+      default: Wecker
+      selector:
+        text: {}
+    start_aktionen:
+      name: Aktionen beim Start (optional)
+      description: Was passiert, wenn der Termin beginnt. Verzögerungen kannst du hier direkt einbauen.
+      default: []
+      selector:
+        action: {}
+    ende_aktionen:
+      name: Aktionen am Ende (optional)
+      description: Was passiert, wenn der Termin endet.
+      default: []
+      selector:
+        action: {}
+
+# Auslöser: je ein Trigger für den Start und das Ende jedes Termins im Kalender.
+# Die IDs "start" und "ende" entscheiden später, welche Aktionen laufen.
+triggers:
+  - trigger: calendar
+    id: start
+    event: start
+    entity_id: !input kalender
+  - trigger: calendar
+    id: ende
+    event: end
+    entity_id: !input kalender
+
+# Parallel: Eine Automation darf erneut starten, auch wenn ein früherer Lauf
+# noch verzögerte Schritte hat (z. B. ein kurzer Termin, dessen Ende schon vor
+# den Verzögerungen des Starts kommt).
+mode: parallel
+
+# Das Schlagwort wird zuerst in eine Variable übernommen. Erst dann kann es
+# im Template verwendet werden, denn "!input" ist kein Template-Wert.
+variables:
+  schlagwort: !input schlagwort
+
+# Bedingungen: Beide müssen erfüllt sein, damit überhaupt etwas passiert.
+conditions:
+  # Das Schlagwort darf nicht leer sein. Sonst würde jeder Termin passen.
+  - condition: template
+    value_template: "{{ schlagwort | trim | length > 0 }}"
+  # Das Schlagwort muss im Titel des Termins vorkommen.
+  - condition: template
+    value_template: "{{ schlagwort | lower in trigger.calendar_event.summary | lower }}"
+
+# Aktionen: Je nachdem, welcher Trigger gefeuert hat, läuft der passende Zweig.
+# Die Einträge in "start_aktionen" und "ende_aktionen" laufen parallel.
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: start
+        sequence:
+          - parallel: !input start_aktionen
+      - conditions:
+          - condition: trigger
+            id: ende
+        sequence:
+          - parallel: !input ende_aktionen
